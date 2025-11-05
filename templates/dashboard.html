@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | AI Career Copilot{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+    <div>
+        <p class="eyebrow">Dashboard</p>
+        <h1>Welcome, {{ user }}</h1>
+        <p class="hero-text">
+            Paste your resume or upload a PDF, choose your target role, and get
+            a structured skill-gap analysis.
+        </p>
+    </div>
+    <a class="nav-ghost" href="/history">View History</a>
+</section>
+
+<section class="dashboard-grid">
+    <div class="card">
+        <div class="card-head">
+            <p class="eyebrow">Analyzer</p>
+            <h2>Resume Analyzer</h2>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data" class="stack-form">
+            <label for="resume">Paste Resume</label>
+            <textarea
+                id="resume"
+                name="resume"
+                placeholder="Paste your resume here"
+            ></textarea>
+
+            <div class="field-row">
+                <label for="file">Or Upload PDF</label>
+                <input id="file" type="file" name="file">
+            </div>
+
+            <label for="role">Target Role</label>
+            <input
+                id="role"
+                type="text"
+                name="role"
+                placeholder="Backend Engineer, Data Analyst, Product Designer..."
+                required
+            >
+
+            <button type="submit">Analyze Resume</button>
+        </form>
+    </div>
+
+    <aside class="card panel-note">
+        <p class="eyebrow">How it works</p>
+        <h3>One input. Four outputs.</h3>
+        <ul class="clean-list">
+            <li>Relevant skills already present in your resume</li>
+            <li>Missing skills for your chosen role</li>
+            <li>A practical roadmap to close the gap</li>
+            <li>Interview questions to prepare with intent</li>
+        </ul>
+    </aside>
+</section>
+
+{% if result %}
+<section class="result-shell">
+    <div class="section-heading">
+        <p class="eyebrow">Analysis</p>
+        <h2>Latest Result</h2>
+    </div>
+
+    {% if result.error %}
+        <div class="message-card">
+            <p><strong>Error:</strong> {{ result.error }}</p>
+        </div>
+    {% endif %}
+
+    <div class="result-grid">
+        <article class="card result-card">
+            <h3>Skills</h3>
+            <ul class="clean-list">
+                {% for s in result.get("skills", []) %}
+                    <li>{{ s }}</li>
+                {% else %}
+                    <li>No skills found.</li>
+                {% endfor %}
+            </ul>
+        </article>
+
+        <article class="card result-card">
+            <h3>Missing Skills</h3>
+            <ul class="clean-list">
+                {% for s in result.get("missing_skills", []) %}
+                    <li>{{ s }}</li>
+                {% else %}
+                    <li>No missing skills found.</li>
+                {% endfor %}
+            </ul>
+        </article>
+
+        <article class="card result-card">
+            <h3>Roadmap</h3>
+            <ul class="clean-list">
+                {% for s in result.get("roadmap", []) %}
+                    <li>{{ s }}</li>
+                {% else %}
+                    <li>No roadmap generated.</li>
+                {% endfor %}
+            </ul>
+        </article>
+
+        <article class="card result-card">
+            <h3>Interview Questions</h3>
+            <ul class="clean-list">
+                {% for s in result.get("interview_questions", []) %}
+                    <li>{{ s }}</li>
+                {% else %}
+                    <li>No interview questions generated.</li>
+                {% endfor %}
+            </ul>
+        </article>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

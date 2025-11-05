@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}History | AI Career Copilot{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+    <div>
+        <p class="eyebrow">History</p>
+        <h1>Your saved analyses</h1>
+        <p class="hero-text">
+            Revisit earlier resume reviews and compare how your skills and gaps
+            evolve over time.
+        </p>
+    </div>
+    <a class="nav-ghost" href="/dashboard">Back to Dashboard</a>
+</section>
+
+{% if reports %}
+<section class="history-stack">
+    {% for r in reports %}
+    <article class="card history-card">
+        <div class="history-preview">
+            <p class="eyebrow">Resume Preview</p>
+            <p>{{ r.resume[:220] }}{% if r.resume|length > 220 %}...{% endif %}</p>
+        </div>
+
+        <div class="result-grid">
+            <section class="result-card">
+                <h3>Skills</h3>
+                <ul class="clean-list">
+                    {% for s in r.result.get("skills", []) %}
+                        <li>{{ s }}</li>
+                    {% else %}
+                        <li>No skills saved.</li>
+                    {% endfor %}
+                </ul>
+            </section>
+
+            <section class="result-card">
+                <h3>Missing Skills</h3>
+                <ul class="clean-list">
+                    {% for s in r.result.get("missing_skills", []) %}
+                        <li>{{ s }}</li>
+                    {% else %}
+                        <li>No missing skills saved.</li>
+                    {% endfor %}
+                </ul>
+            </section>
+
+            <section class="result-card">
+                <h3>Roadmap</h3>
+                <ul class="clean-list">
+                    {% for s in r.result.get("roadmap", []) %}
+                        <li>{{ s }}</li>
+                    {% else %}
+                        <li>No roadmap saved.</li>
+                    {% endfor %}
+                </ul>
+            </section>
+
+            <section class="result-card">
+                <h3>Interview Questions</h3>
+                <ul class="clean-list">
+                    {% for s in r.result.get("interview_questions", []) %}
+                        <li>{{ s }}</li>
+                    {% else %}
+                        <li>No interview questions saved.</li>
+                    {% endfor %}
+                </ul>
+            </section>
+        </div>
+    </article>
+    {% endfor %}
+</section>
+{% else %}
+<section class="message-card empty-card">
+    <p class="eyebrow">No history yet</p>
+    <h2>Your previous analyses will appear here.</h2>
+    <p>Run your first resume analysis to start building a history.</p>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Sign Up | AI Career Copilot{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <section class="hero-copy">
+        <p class="eyebrow">Build momentum</p>
+        <h1>Create a focused space for every resume review.</h1>
+        <p class="hero-text">
+            Save analysis history, compare skill gaps, and refine your path with
+            a minimal interface that stays out of the way.
+        </p>
+    </section>
+
+    <div class="auth-card">
+        <h2>Create Account</h2>
+
+        <p class="sub-text">
+            Start your AI career journey
+        </p>
+
+        <form method="POST" class="stack-form">
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Create a password"
+                required
+            >
+
+            <p class="sub-text">Use at least 6 characters</p>
+
+            <button type="submit">Sign up</button>
+        </form>
+
+        <p class="switch-auth">
+            Already have an account?
+            <a href="/login">Login</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

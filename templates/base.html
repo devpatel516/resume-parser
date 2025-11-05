@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AI Career Copilot{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <div class="page-glow page-glow-one"></div>
+        <div class="page-glow page-glow-two"></div>
+
+        <header class="site-header">
+            <div class="container header-inner">
+                <a class="brand-mark" href="{{ '/dashboard' if session.get('user') else '/login' }}">
+                    <span class="brand-kicker">AI</span>
+                    <span class="brand-name">Career Copilot</span>
+                </a>
+
+                <nav class="site-nav">
+                    {% if session.get("user") %}
+                        <a href="/dashboard">Dashboard</a>
+                        <a href="/history">History</a>
+                        <a class="nav-ghost" href="/logout">Logout</a>
+                    {% else %}
+                        <a href="/login">Login</a>
+                        <a class="nav-ghost" href="/signup">Sign Up</a>
+                    {% endif %}
+                </nav>
+            </div>
+        </header>
+
+        <main class="container main-content">
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="site-footer">
+            <div class="container footer-inner">
+                <p>2026 AI Career Copilot</p>
+                <p>Black and white resume intelligence</p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
